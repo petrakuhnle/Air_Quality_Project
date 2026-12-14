@@ -26,6 +26,10 @@
   --pm25: #c8642e;         /* 3.9:1, graphics need 3:1 */
   --pm25-tint: #FBEFE7;
   --other: #8A96A1;        /* 3.0:1 */
+  --no2-text: #3D5F99;
+  --pm25-text: #A24E1E;
+  --bar-muted: #6E7B88;
+  --on-frame-border: #8494A6;
   --ref: #1D3557;          /* reference levels: dark blue, darker than NO₂ */
   --outline: #333333;      /* Berlin outline on the map */
   --band: #EEEEEE;
@@ -78,7 +82,7 @@ h2 { margin: 0; font-size: 18px; line-height: 26px; }
 .frame h2 { color: #fff; }
 .frame h2 .period { font-weight: 400; color: var(--on-frame); }
 .frame .head { margin-bottom: 0; }
-.frame .head button { background: transparent; color: var(--on-frame); border-color: #6B7A8C; }
+.frame .head button { background: transparent; color: var(--on-frame); border-color: var(--on-frame-border); }
 .frame .head button:hover { border-color: #fff; }
 .frame .head button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
 .frame .head :focus-visible { outline-color: #fff; }
@@ -127,7 +131,7 @@ table.vals th { font-weight: 400; font-size: 13px; color: var(--secondary); }
 
 /* Limits table. Rows have a fixed height; the reference lines are drawn once, as tall as all rows.
    Round dots WHO, long dashes EU 2030, solid EU now, the same in both columns and in the legend. */
-table.limits { --row: 20px; width: 100%; min-width: 460px; table-layout: fixed; border-collapse: collapse; font-size: 13px; line-height: 16px; }
+table.limits { --row: 24px; width: 100%; min-width: 460px; table-layout: fixed; border-collapse: collapse; font-size: 13px; line-height: 16px; }
 table.limits caption { text-align: left; font-size: 13px; color: var(--secondary); padding-bottom: 6px; }
 table.limits th, table.limits td { padding: 2px 6px; text-align: left; vertical-align: middle; }
 table.limits thead th { vertical-align: bottom; border-bottom: 1px solid var(--line); }
@@ -145,14 +149,14 @@ table.limits .ref { position: absolute; top: 0; height: calc(var(--row) * var(--
 table.limits .ref.eu2030 { background: repeating-linear-gradient(var(--ref) 0 6px, transparent 6px 10px); }
 table.limits .ref.who { width: 4px; margin-left: -2px; background: radial-gradient(circle, var(--ref) 1.5px, transparent 1.6px) 50% 0 / 4px 6px repeat-y; }
 .sortbtn { border: 0; background: none; padding: 0; min-height: 0; font: inherit; font-weight: 700; gap: 3px; }
-.sortbtn span { opacity: .35; }
-.sortbtn.on span { opacity: 1; }
+.sortbtn span { color: var(--secondary); }
+.sortbtn.on span { color: inherit; }
 .sortbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .bar { position: relative; height: 16px; }
-.bar .fill { position: absolute; left: 0; top: 3px; height: 10px; background: var(--other); z-index: 1; }
-.bar .val { position: absolute; top: 0; font-family: var(--mono); font-size: 12px; line-height: 16px;
+.bar .fill { position: absolute; left: 0; top: 3px; height: 10px; background: var(--bar-muted); z-index: 1; }
+.bar .val { position: absolute; top: 0; font-family: var(--mono); font-size: 13px; line-height: 16px;
             color: var(--ink); padding: 0 3px; border-radius: 3px; z-index: 1; }
-.bar .na { position: relative; z-index: 1; white-space: nowrap; font-size: 12px; color: var(--secondary); padding: 0 3px; }
+.bar .na { position: relative; z-index: 1; white-space: nowrap; font-size: 13px; color: var(--secondary); padding: 0 3px; }
 td.no2 .val, td.no2 .na { background: var(--no2-tint); }
 td.pm25 .val, td.pm25 .na { background: var(--pm25-tint); }
 
@@ -165,7 +169,7 @@ td.pm25 .val, td.pm25 .na { background: var(--pm25-tint); }
 .label-btn:focus { outline: none; }
 .label-btn:focus-visible .lbg { stroke: var(--select); stroke-width: 3; }
 /* All and None are secondary to the station types */
-#groups .quiet { color: var(--secondary); background: var(--select-tint); border-color: var(--select-tint); }
+#groups .quiet { color: var(--secondary); background: var(--select-tint); border-color: var(--other); }
 #groups .quiet[aria-pressed="true"] { color: var(--ink); background: #C9D2DE; border-color: var(--select); }
 
 /* Notes: each topic on its own quiet panel */
@@ -183,8 +187,8 @@ table.levels caption { text-align: left; font-size: 13px; color: var(--secondary
 table.levels th, table.levels td { padding: 4px 6px 4px 0; border-bottom: 1px solid var(--line); text-align: left; }
 table.levels thead th { font-weight: 400; font-size: 13px; color: var(--secondary); }
 table.levels td { font-family: var(--mono); font-size: 13px; }
-table.levels .no2 { color: var(--no2); font-weight: 700; }
-table.levels .pm25 { color: var(--pm25); font-weight: 700; }
+table.levels .no2 { color: var(--no2-text); font-weight: 700; }
+table.levels .pm25 { color: var(--pm25-text); font-weight: 700; }
 .types li { display: flex; align-items: center; gap: 8px; }
 .types .tag { flex: none; padding: 1px 8px; font-size: 13px; }
 footer { padding: 0 var(--edge) 32px; color: var(--secondary); font-size: 14px; }
@@ -197,7 +201,7 @@ footer { padding: 0 var(--edge) 32px; color: var(--secondary); font-size: 14px; 
   .bar { height: 14px; }
   .bar .fill { top: 2px; }
   .bar .val { line-height: 14px; }
-  table.limits { --row: 15px; font-size: 12px; line-height: 14px; }
+  table.limits { --row: 24px; font-size: 13px; line-height: 16px; }
   .pol { padding: 8px 12px; }
   header { padding-top: 10px; padding-bottom: 6px; }
 }
@@ -363,6 +367,7 @@ const css = name => getComputedStyle(document.documentElement).getPropertyValue(
 const POLS = ["NO2", "PM2.5"];
 const SHORT = {"NO2": "NO₂", "PM2.5": "PM2.5"};
 const COLOUR = {"NO2": css("--no2"), "PM2.5": css("--pm25")};
+const TEXT_ON_TINT = {"NO2": css("--no2-text"), "PM2.5": css("--pm25-text")};
 const [OTHER, REF, OUTLINE, SELECT, SELECT_TINT, INK, MUTED, GRID, BAND, SURFACE, CANVAS] =
   ["--other", "--ref", "--outline", "--select", "--select-tint", "--ink", "--secondary", "--line", "--band", "--surface", "--canvas"].map(css);
 // Lowest to highest, as they sit on the axis: [key in data, name, class, legend line]. Dots, dashes, solid.
@@ -373,7 +378,7 @@ const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
 const MONTH_TICK = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const TYPES = [["traffic", "Traffic"], ["background", "Background"], ["suburb", "Suburb"]];
 const DAYS = [["both", "All days"], ["weekday", "Weekdays"], ["weekend", "Weekend"]];
-const FONT = 12;
+const FONT = 14;
 
 let D = null;
 let EXTRA = 0, MAP_EXTRA = 0;   // extra chart and map height, so they take the free space in their columns
@@ -470,7 +475,7 @@ function endLabels(svg, series, x, y) {               // pollutant names at line
   const p = series.map(s => ({pol: s.pol, i: lastPoint(s.mean), mean: s.mean})).filter(s => s.i >= 0)
     .map(s => ({...s, ty: y(s.mean[s.i])})).sort((a, b) => a.ty - b.ty);
   for (let k = 1; k < p.length; k++) if (p[k].ty - p[k - 1].ty < 15) p[k].ty = p[k - 1].ty + 15;
-  p.forEach(q => text(svg, x(q.i) + 8, q.ty + 4, SHORT[q.pol], {fill: COLOUR[q.pol], "font-weight": 700}));
+  p.forEach(q => text(svg, x(q.i) + 8, q.ty + 4, SHORT[q.pol], {fill: TEXT_ON_TINT[q.pol], "font-weight": 700}));
 }
 const legendLine = (label, colour) =>
   `<span><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="${colour}" stroke-width="3"/></svg>${label}</span>`;
@@ -567,7 +572,7 @@ function drawLimits() {
   const head = POLS.map(p => {
     const on = S.sort === p;
     return `<th scope="col" class="${cls[p]}" aria-sort="${on ? "descending" : "none"}"><button type="button" class="sortbtn${on ? " on" : ""}" ` +
-      `data-sort="${p}" data-key="sort-${p}" style="color:${COLOUR[p]}" title="Sort by ${SHORT[p]}, highest first">${SHORT[p]}<span aria-hidden="true">↓</span></button></th>`;
+      `data-sort="${p}" data-key="sort-${p}" style="color:${TEXT_ON_TINT[p]}" title="Sort by ${SHORT[p]}, highest first">${SHORT[p]}<span aria-hidden="true">↓</span></button></th>`;
   }).join("");
   const t = el("g-limits");
   t.style.setProperty("--rows", rows.length);
@@ -587,7 +592,7 @@ function renderQuick() {
   const cell = r => r ? `<span class="mono">${fmt(r.v)} µg/m³</span><br><span class="small">${when(r)}` +
     `${sel.length > 1 ? " · " + street(byCode(r.c)) : ""}${r.fw ? " · New Year fireworks" : ""}</span>` : `<span class="small">–</span>`;
   const rows = POLS.map(p => {
-    const head = `<th scope="row" style="color:${COLOUR[p]};font-weight:700">${SHORT[p]}</th>`;
+    const head = `<th scope="row" style="color:${TEXT_ON_TINT[p]};font-weight:700">${SHORT[p]}</th>`;
     const codes = sel.filter(c => measures(c, p));
     if (!codes.length) return `<tr>${head}<td colspan="2"><span class="small">– (not measured at ${sel.length === 1 ? "this station" : "these stations"})</span></td></tr>`;
     let lo = null, hi = null;
@@ -612,7 +617,7 @@ function renderStation() {
     const rows = POLS.map(p => {
       if (!measures(c, p)) return `<tr><th scope="row">${SHORT[p]}</th><td colspan="4" class="small">not measured here</td></tr>`;
       const a = D.annual_mean[c][p];
-      return `<tr><th scope="row" style="color:${COLOUR[p]};font-weight:700">${SHORT[p]}</th><td class="mono">${fmt(a)}</td>` +
+      return `<tr><th scope="row" style="color:${TEXT_ON_TINT[p]};font-weight:700">${SHORT[p]}</th><td class="mono">${fmt(a)}</td>` +
         REFS.map(([k]) => { const up = a > D.limits[p][k]; return `<td class="${up ? "above" : "below"}">${up ? "above" : "below"} ${D.limits[p][k]}</td>`; }).join("") + "</tr>";
     }).join("");
     return `<h2 lang="de">${stationLabel(s)}</h2>
@@ -661,7 +666,7 @@ function renderControls() {
 
 // ---------- map: outline, stations, every name in a column with a leader line ----------
 function renderMap() {
-  const svg = el("map"), H = 260 + MAP_EXTRA, COL = 176, LH = 21, GAP = 2;
+  const svg = el("map"), H = 260 + MAP_EXTRA, COL = 176, LH = 24, GAP = 2;
   svg.innerHTML = "";
   const pts = D.stations.filter(s => s.lat != null && s.lng != null);
   const ring = (D.boundary || []).flat();

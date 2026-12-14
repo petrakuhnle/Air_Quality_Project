@@ -176,6 +176,7 @@ from 2030 · [Directive (EU) 2024/2881, Annex I](https://eur-lex.europa.eu/eli/d
   `app/berlin_2025.json` (means and counts per station, month, day type and hour) → `app/index.html`
   computes every view from that file. `src/berliner_luft.py` repeats the page's logic in Python for checks
 - **Map outline:** © OpenStreetMap contributors, ODbL
+- **Design system:** colours and text styles in [design/tokens.json](design/tokens.json), the same names as the Figma variables and the CSS in app/index.html. Accessibility checks, Dec 2026: contrast to WCAG 2.2 AA, 24 px targets, keyboard, VoiceOver, 200 % zoom, narrow screens
 
 ## How to run
 
